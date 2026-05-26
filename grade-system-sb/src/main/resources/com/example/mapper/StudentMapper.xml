@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper
+	namespace="grade-system-sb.src.main.java.com.example.mapper.StudentMapper">
+
+	<resultMap
+		type="grade-system-sb.src.main.java.com.example.entity.Student"
+		id="student">
+
+		<id property="studentId" column="student_id" />
+		<result property="studentNo" column="student_no" />
+		<result property="name" column="name" />
+		<result property="nameKana" column="nameKana" />
+		<result property="classId" column="class_id" />
+		<result property="birthDate" column="birth_date" />
+		<result property="createAt" column="create_at" />
+		<result property="updateAt" column="update_at" />
+	</resultMap>
+
+	<!-- <where>と<if test>タグで動的SQL。studentNoはLIKE検索（前方一致）、nameはLIKE検索（部分一致）、classIdは完全一致。LEFT 
+		JOIN t_classesでクラス名も取得 -->
+	<!-- 変更後 -->
+	<select id="selectList" resultType="Student">
+		SELECT *
+		FROM t_students
+		<where>
+			<if test="studentNo != null and studentNo != ''">
+				AND student_no LIKE #{studentNo} || '%'
+			</if>
+			<if test="name != null and name != ''">
+				AND name LIKE '%' || #{name} || '%'
+			</if>
+			<if test="classId != null">
+				AND class_id = #{classId}
+			</if>
+		</where>
+		ORDER BY student_no;
+	</select>
+
+	<select id="selectAll" resultType="Student">
+		SELECT * FROM t_students
+		ORDER
+		BY student_no;
+	</select>
+
+	<select id="selectById" resultType="Student">
+		SELECT * FROM t_students
+		WHERE student_id = #{studentId};
+	</select>
+
+	<insert id="insert" useGeneratedKeys="true"
+		keyProperty="sutudentId">
+		INSERT
+		INTO t_students(
+		student_id,
+		student_no,
+		name,
+		name_kana,
+		class_id,
+		birth_date,
+		created_at,
+		updated_at
+		)
+		VALUES(
+		#{studentId},
+		#{studentNo},
+		#{name},
+		#{nameKana},
+		#{classId},
+		#{birthDate},
+		#{createdAt},
+		#{updatedAt}
+		)
+	</insert>
+
+	<update id="update">
+		UPDATE t_students
+		student_no = #{studentNo},
+		name =
+		#{name},
+		name_kana = #{nameKana},
+		class_id = #{classId},
+		birth_date =
+		#{birthDate},
+		updated_at = NOW()
+		WHERE
+		student_id = #{studentId};
+	</update>
+
+	<delete id="delete">
+		DELETE FROM t_students
+		WHERE student_id =
+		#{studentId};
+	</delete>
+
+</mapper>

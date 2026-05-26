@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+
+<mapper
+	namespace="grade-system-sb.src.main.java.com.example.mapper.UserMapper">
+
+	<resultMap
+		type="grade-system-sb.src.main.java.com.example.entity.User" id="user">
+
+		<id property="userId" column="user_id" />
+		<result property="loginId" column="login_id" />
+		<result property="password" column="password" />
+		<result property="name" column="name" />
+		<result property="role" column="role" />
+		<result property="createAt" column="create_at" />
+		<result property="updateAt" column="update_at" />
+	</resultMap>
+
+	<!-- WHERE login_id = #{loginId} で1件取得。結果をUserエンティティにマッピングする -->
+	<select id="selectByLoginId" resultMap="user">
+		SELECT * FROM t_users
+		WHERE login_id = #{loginId};
+	</select>
+
+	<!-- WHERE user_id = #{userId} で1件取得 -->
+	<select id="selectById" resultMap="user">
+		SELECT * FROM t_users
+		WHERE user_id = #{userId};
+	</select>
+
+</mapper>

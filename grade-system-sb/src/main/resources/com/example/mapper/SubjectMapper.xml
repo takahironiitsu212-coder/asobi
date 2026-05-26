@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper
+	namespace="grade-system-sb.src.main.java.com.example.mapper.SubjectMapper">
+
+	<resultMap
+		type="grade-system-sb.src.main.java.com.example.entity.Subject"
+		id="subject">
+
+		<id property="subjectId" column="subject_id" />
+		<result property="subjectCode" column="subject_code" />
+		<result property="subjectName" column="subject_name" />
+		<result property="credit" column="credit" />
+		<result property="teacherName" column="taecher_name" />
+		<result property="createdAt" column="created_at" />
+		<result property="updatedAt" column="updated_at" />
+	</resultMap>
+
+	<select id="selectList" resultType="subject">
+		SELECT * FROM t_subjects
+		<Where>
+			<if test="subjectCode != null and subjectCode != ''">
+				AND subject_code LIKE #{subjectCode} || '%'
+			</if>
+			<if test="subjectName != null and subjectName != ''">
+				AND subject_name LIKE '%' || #{subjectName} || '%'
+			</if>
+		</Where>
+		ORDER BY subject_code;
+	</select>
+
+	<select id="selectAll" resultType="subject">
+		SELECT * FROM t_subjects
+		ORDER
+		BY subject_code;
+	</select>
+
+	<select id="selectById" resultType="subject">
+		SELECT * FROM t_subjects
+		WHERE subject_id = #{subjectId};
+	</select>
+
+	<insert id="insert" useGeneratedKeys="true"
+		keyProperty="subjectId">
+		INSERT
+		INTO t_subjects(
+		subject_id,
+		subject_code,
+		subject_name,
+		credit,
+		teacher_name,
+		created_at,
+		updated_at
+		)
+		VALUES(
+		#{subjectId},
+		#{subjectCode},
+		#{subjectName},
+		#{credit},
+		#{teacherName},
+		#{createdAt},
+		#{updatedAt}
+		)
+	</insert>
+
+	<update id="update">
+		UPDATE t_subjects
+		subject_code = #{subjectCode},
+		subject_name = #{subjectName},
+		credit = #{credit},
+		teacher_name = #{teacherName},
+		updated_at = NOW()
+		WHERE subject_id = #{subjectId}
+	</update>
+
+	<delete id="delete">
+		DELETE FROM t_subjects
+		WHERE subject_id =
+		#{subjectId};
+	</delete>
+
+</mapper>
